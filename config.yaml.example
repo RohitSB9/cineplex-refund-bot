@@ -1,0 +1,21 @@
+# How often to re-check every tracked movie. Keep this reasonable (20-60s) —
+# hammering Cineplex's API every second is a good way to get your IP rate-limited/blocked.
+poll_interval_seconds: 50
+
+# Discord webhook URL to post alerts to.
+# Create one: Server Settings -> Integrations -> Webhooks -> New Webhook -> Copy URL
+discord_webhook_url: "https://discord.com/api/webhooks/REPLACE/ME"
+
+# One entry per movie you want tracked. Each movie has its own theatre list
+# and (optional) date range — one API call per movie covers every theatre
+# and date at once, filtered locally to what's listed here.
+#   name       - must match a key in FILM_IDS in cineplex_client.py
+#   theatres   - must match keys in THEATRE_IDS in cineplex_client.py
+#   start_date/end_date - optional (YYYY-MM-DD, inclusive); omit both to
+#                         track every date Cineplex currently has scheduled
+movies:
+  - name: "Example Movie Title"
+    theatres:
+      - "Scotiabank Theatre Toronto"
+    start_date: "2026-08-01"
+    end_date: "2026-08-14"

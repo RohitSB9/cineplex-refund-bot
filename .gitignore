@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# local runtime state / secrets — keep config.yaml.example as the tracked template
+state.json
+config.yaml
